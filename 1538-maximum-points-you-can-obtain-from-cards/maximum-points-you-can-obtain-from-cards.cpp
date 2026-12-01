@@ -1,27 +1,26 @@
 class Solution {
 public:
     int maxScore(vector<int>& cardPoints, int k) {
-        int n = cardPoints.size();
-        int score=0;
+        int n=cardPoints.size();
+        int sum=accumulate(cardPoints.begin(), cardPoints.end(), 0);
 
-        for(int i=0 ; i<k; i++){
-            score += cardPoints[i];
+        int winsum=0;
+
+        for(int i=0; i<(n-k); i++){
+            winsum += cardPoints[i];
+
         }
-        int maxi = score;
 
-        int i = k - 1;
-        int j = n - 1;
+        int minsum=winsum;
 
-        while(i >= 0) {
+        for(int i=n-k; i<n; i++){
 
-            score -= cardPoints[i]; 
-            score += cardPoints[j];  
+            winsum+=cardPoints[i];
+            winsum-=cardPoints[i-(n-k)];
 
-            maxi = max(maxi, score);
-
-            i--;
-            j--;
+            minsum= min(minsum, winsum);
+            
         }
-        return maxi;
+        return sum-minsum;
     }
 };
