@@ -3,24 +3,24 @@ public:
     int totalFruit(vector<int>& fruits) {
         unordered_map<int, int> mp;
 
-        int i=0, j=0;
+        int l=0, r=0;
         int ans=0;
 
-        while (j<fruits.size()) {
-            mp[fruits[j]]++;
+        for(int r=0; r<fruits.size(); r++) {
+            mp[fruits[r]]++;
 
             while (mp.size()>2) {
-                mp[fruits[i]]--;
+                mp[fruits[l]]--;
 
-                if (mp[fruits[i]]==0) {
-                    mp.erase(fruits[i]);
+                if (mp[fruits[l]]==0) {
+                    mp.erase(fruits[l]);
                 }
 
-                i++;
+                l++;
             }
 
-            ans = max(ans, j-i+1);
-            j++;
+            ans = max(ans, r-l+1);
+
         }
 
         return ans;
