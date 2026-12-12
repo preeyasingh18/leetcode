@@ -10,18 +10,31 @@
  */
 class Solution {
 public:
-    vector<int> arr;
+    ListNode* head;
     Solution(ListNode* head) {
-        while(head != NULL){
-            arr.push_back(head->val);
-            head = head->next;
-        }
+        this->head = head;
     }
     
     int getRandom() {
-        int i = rand() % arr.size();
-        return arr[i];
-        
+        int count =1;
+        int result = 0;
+
+        ListNode* temp = head;
+
+        while(temp!=NULL){
+
+            if (rand() % count == 0){
+                result = temp->val;
+
+            }
+
+            count++;
+            temp = temp->next;
+        }
+
+        return result;
+
+
     }
 };
 
