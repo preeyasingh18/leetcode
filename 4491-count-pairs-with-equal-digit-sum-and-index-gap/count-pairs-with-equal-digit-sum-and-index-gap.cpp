@@ -14,7 +14,6 @@ public:
     long long countPairs(vector<int>& nums, int d) {
         int n = nums.size();
 
-        auto temp = nums;
         unordered_map<int,int> mp;
 
         long long ans=0;
