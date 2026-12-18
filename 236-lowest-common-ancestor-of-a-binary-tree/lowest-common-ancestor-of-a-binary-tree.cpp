@@ -9,36 +9,19 @@
  */
 class Solution {
 public:
-    bool findPath(TreeNode* root, TreeNode* target, vector<TreeNode*>& path) {
-        if(root == NULL) return false;
-
-        path.push_back(root);
-
-        if(root == target) return true;
-
-        if(findPath(root->left, target, path) ||
-           findPath(root->right, target, path))
-            return true;
-
-        path.pop_back();
-        return false;
-    }
-    
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        vector<TreeNode*> a, b;
+        if(root == NULL || root == p || root == q)
+            return root;
 
-        findPath(root, p, a);
-        findPath(root, q, b);
+        TreeNode* left = lowestCommonAncestor(root->left, p, q);
+        TreeNode* right = lowestCommonAncestor(root->right, p, q);
 
-        TreeNode* ans = NULL;
+        if(left != NULL && right != NULL)
+            return root;
 
-        for(int i = 0; i < min(a.size(), b.size()); i++) {
-            if(a[i] == b[i])
-                ans = a[i];
-            else
-                break;
-        }
+        if(left != NULL)
+            return left;
 
-        return ans;
+        return right;
     }
 };
