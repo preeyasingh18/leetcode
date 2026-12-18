@@ -11,17 +11,24 @@
  */
 class Solution {
 public:
-    TreeNode* prev = NULL;
-    
     void flatten(TreeNode* root) {
-        if(root == NULL) return;
+        TreeNode* curr = root;
 
-        flatten(root->right);
-        flatten(root->left);
+        while(curr != NULL) {
+            if(curr->left != NULL) {
+                TreeNode* prev = curr->left;
 
-        root->right = prev;
-        root->left = NULL;
+                while(prev->right != NULL) {
+                    prev = prev->right;
+                }
 
-        prev = root;
+                prev->right = curr->right;
+
+                curr->right = curr->left;
+                curr->left = NULL;
+            }
+
+            curr = curr->right;
+        }
     }
 };
